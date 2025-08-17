@@ -1,0 +1,27 @@
+kind: Subgraph
+version: v2
+definition:
+  name: app
+  generator:
+    rootPath: .
+    namingConvention: snake_case
+  includePaths:
+    - metadata
+  envMapping:
+    APP_MYSNOWFLAKEDB_AUTHORIZATION_HEADER:
+      fromEnv: APP_MYSNOWFLAKEDB_AUTHORIZATION_HEADER
+    APP_MYSNOWFLAKEDB_READ_URL:
+      fromEnv: APP_MYSNOWFLAKEDB_READ_URL
+    APP_MYSNOWFLAKEDB_WRITE_URL:
+      fromEnv: APP_MYSNOWFLAKEDB_WRITE_URL
+    APP_MYTSCONNECTOR_AUTHORIZATION_HEADER:
+      fromEnv: APP_MYTSCONNECTOR_AUTHORIZATION_HEADER
+    APP_MYTSCONNECTOR_READ_URL:
+      fromEnv: APP_MYTSCONNECTOR_READ_URL
+    APP_MYTSCONNECTOR_WRITE_URL:
+      fromEnv: APP_MYTSCONNECTOR_WRITE_URL
+  connectors:
+    - path: connector/mySnowflakeDB/connector.yaml
+      connectorLinkName: mySnowflakeDB
+    - path: connector/MyTSConnector/connector.yaml
+      connectorLinkName: MyTSConnector

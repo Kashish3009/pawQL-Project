@@ -1,0 +1,29 @@
+---
+kind: Command
+version: v1
+definition:
+  name: compliment_person
+  outputType: hello_response!
+  arguments:
+    - name: name
+      type: String
+      description: "- An optional name of the person to compliment."
+  source:
+    dataConnectorName: MyTSConnector
+    dataConnectorCommand:
+      procedure: complimentPerson
+  graphql:
+    rootFieldName: compliment_person
+    rootFieldKind: Mutation
+  description: The complimentPerson() function pretends to improve a person's day
+    by giving them a compliment.
+
+---
+kind: CommandPermissions
+version: v1
+definition:
+  commandName: compliment_person
+  permissions:
+    - role: admin
+      allowExecution: true
+

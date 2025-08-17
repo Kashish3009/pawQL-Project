@@ -1,0 +1,153 @@
+---
+kind: ObjectType
+version: v1
+definition:
+  name: weather_data_hourly
+  fields:
+    - name: temperature_2_m
+      type: "[Float!]!"
+    - name: time
+      type: "[String!]!"
+  graphql:
+    typeName: weather_data_hourly
+    inputTypeName: weather_data_hourly_input
+  dataConnectorTypeMapping:
+    - dataConnectorName: MyTSConnector
+      dataConnectorObjectType: WeatherData_hourly
+      fieldMapping:
+        temperature_2_m:
+          column:
+            name: temperature_2m
+        time:
+          column:
+            name: time
+
+---
+kind: TypePermissions
+version: v1
+definition:
+  typeName: weather_data_hourly
+  permissions:
+    - role: admin
+      output:
+        allowedFields:
+          - temperature_2_m
+          - time
+
+---
+kind: ObjectType
+version: v1
+definition:
+  name: weather_data_hourly_units
+  fields:
+    - name: temperature_2_m
+      type: String!
+    - name: time
+      type: String!
+  graphql:
+    typeName: weather_data_hourly_units
+    inputTypeName: weather_data_hourly_units_input
+  dataConnectorTypeMapping:
+    - dataConnectorName: MyTSConnector
+      dataConnectorObjectType: WeatherData_hourly_units
+      fieldMapping:
+        temperature_2_m:
+          column:
+            name: temperature_2m
+        time:
+          column:
+            name: time
+
+---
+kind: TypePermissions
+version: v1
+definition:
+  typeName: weather_data_hourly_units
+  permissions:
+    - role: admin
+      output:
+        allowedFields:
+          - temperature_2_m
+          - time
+
+---
+kind: ObjectType
+version: v1
+definition:
+  name: weather_data
+  fields:
+    - name: elevation
+      type: Float!
+    - name: generationtime_ms
+      type: Float!
+    - name: hourly
+      type: weather_data_hourly!
+    - name: hourly_units
+      type: weather_data_hourly_units!
+    - name: latitude
+      type: Float!
+    - name: longitude
+      type: Float!
+    - name: timezone
+      type: String!
+    - name: timezone_abbreviation
+      type: String!
+    - name: utc_offset_seconds
+      type: Float!
+  graphql:
+    typeName: weather_data
+    inputTypeName: weather_data_input
+  dataConnectorTypeMapping:
+    - dataConnectorName: MyTSConnector
+      dataConnectorObjectType: WeatherData
+
+---
+kind: TypePermissions
+version: v1
+definition:
+  typeName: weather_data
+  permissions:
+    - role: admin
+      output:
+        allowedFields:
+          - elevation
+          - generationtime_ms
+          - hourly
+          - hourly_units
+          - latitude
+          - longitude
+          - timezone
+          - timezone_abbreviation
+          - utc_offset_seconds
+
+---
+kind: Command
+version: v1
+definition:
+  name: get_weather_by_city_and_date
+  outputType: weather_data!
+  arguments:
+    - name: city
+      type: String!
+      description: "- City name"
+    - name: date
+      type: String!
+      description: "- Date in YYYY-MM-DD format"
+  source:
+    dataConnectorName: MyTSConnector
+    dataConnectorCommand:
+      function: getWeatherByCityAndDate
+  graphql:
+    rootFieldName: get_weather_by_city_and_date
+    rootFieldKind: Query
+  description: Calls Open-Meteo API to fetch weather information for the given city and date
+
+---
+kind: CommandPermissions
+version: v1
+definition:
+  commandName: get_weather_by_city_and_date
+  permissions:
+    - role: admin
+      allowExecution: true
+

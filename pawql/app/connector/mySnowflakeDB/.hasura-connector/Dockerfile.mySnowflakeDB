@@ -1,0 +1,2 @@
+FROM ghcr.io/hasura/ndc-snowflake-jdbc:v1.2.13
+COPY ./ /etc/connector

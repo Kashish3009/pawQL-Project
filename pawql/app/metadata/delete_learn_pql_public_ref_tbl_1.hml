@@ -1,0 +1,63 @@
+---
+kind: ObjectType
+version: v1
+definition:
+  name: delete_learn_pql_public_ref_tbl_1_result
+  description: delete from LEARN_PQL.PUBLIC.REF_TBL_1 result
+  fields:
+    - name: affected_rows
+      type: int_32!
+      description: Number of affected rows
+    - name: returning
+      type: "[learn_pql_public_ref_tbl_1!]!"
+      description: Objects that were affected by delete
+  graphql:
+    typeName: delete_learn_pql_public_ref_tbl_1_result
+    inputTypeName: delete_learn_pql_public_ref_tbl_1_result_input
+  dataConnectorTypeMapping:
+    - dataConnectorName: mySnowflakeDB
+      dataConnectorObjectType: delete_LEARN_PQL.PUBLIC.REF_TBL_1_result
+
+---
+kind: TypePermissions
+version: v1
+definition:
+  typeName: delete_learn_pql_public_ref_tbl_1_result
+  permissions:
+    - role: admin
+      output:
+        allowedFields:
+          - affected_rows
+          - returning
+
+---
+kind: Command
+version: v1
+definition:
+  name: delete_learn_pql_public_ref_tbl_1
+  outputType: delete_learn_pql_public_ref_tbl_1_result!
+  arguments:
+    - name: returning
+      type: "[string!]"
+      description: Fields to return
+    - name: where
+      type: learn_pql_public_ref_tbl_1_bool_exp!
+      description: Filter for rows to delete
+  source:
+    dataConnectorName: mySnowflakeDB
+    dataConnectorCommand:
+      procedure: delete_LEARN_PQL.PUBLIC.REF_TBL_1
+  graphql:
+    rootFieldName: delete_learn_pql_public_ref_tbl_1
+    rootFieldKind: Mutation
+  description: Delete from LEARN_PQL.PUBLIC.REF_TBL_1
+
+---
+kind: CommandPermissions
+version: v1
+definition:
+  commandName: delete_learn_pql_public_ref_tbl_1
+  permissions:
+    - role: admin
+      allowExecution: true
+

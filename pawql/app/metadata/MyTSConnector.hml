@@ -1,0 +1,168 @@
+kind: DataConnectorLink
+version: v1
+definition:
+  name: MyTSConnector
+  url:
+    readWriteUrls:
+      read:
+        valueFromEnv: APP_MYTSCONNECTOR_READ_URL
+      write:
+        valueFromEnv: APP_MYTSCONNECTOR_WRITE_URL
+  headers:
+    Authorization:
+      valueFromEnv: APP_MYTSCONNECTOR_AUTHORIZATION_HEADER
+  schema:
+    version: v0.2
+    schema:
+      collections: []
+      functions:
+        - arguments:
+            name:
+              description: '- An optional name to greet.'
+              type:
+                type: nullable
+                underlying_type:
+                  name: String
+                  type: named
+          description: The hello() function takes in an optional name as a string and returns a HelloResponse object with a success boolean and greeting as the message's value.
+          name: hello
+          result_type:
+            name: HelloResponse
+            type: named
+        - arguments:
+            city:
+              description: '- City name'
+              type:
+                name: String
+                type: named
+            date:
+              description: '- Date in YYYY-MM-DD format'
+              type:
+                name: String
+                type: named
+          description: Calls Open-Meteo API to fetch weather information for the given city and date
+          name: getWeatherByCityAndDate
+          result_type:
+            name: WeatherData
+            type: named
+      object_types:
+        HelloResponse:
+          description: This interface represents the standard response returned by greeting or other playful functions.
+          fields:
+            message:
+              type:
+                name: String
+                type: named
+            success:
+              type:
+                name: Boolean
+                type: named
+          foreign_keys: {}
+        WeatherData:
+          fields:
+            elevation:
+              type:
+                name: Float
+                type: named
+            generationtime_ms:
+              type:
+                name: Float
+                type: named
+            hourly:
+              type:
+                name: WeatherData_hourly
+                type: named
+            hourly_units:
+              type:
+                name: WeatherData_hourly_units
+                type: named
+            latitude:
+              type:
+                name: Float
+                type: named
+            longitude:
+              type:
+                name: Float
+                type: named
+            timezone:
+              type:
+                name: String
+                type: named
+            timezone_abbreviation:
+              type:
+                name: String
+                type: named
+            utc_offset_seconds:
+              type:
+                name: Float
+                type: named
+          foreign_keys: {}
+        WeatherData_hourly:
+          fields:
+            temperature_2m:
+              type:
+                element_type:
+                  name: Float
+                  type: named
+                type: array
+            time:
+              type:
+                element_type:
+                  name: String
+                  type: named
+                type: array
+          foreign_keys: {}
+        WeatherData_hourly_units:
+          fields:
+            temperature_2m:
+              type:
+                name: String
+                type: named
+            time:
+              type:
+                name: String
+                type: named
+          foreign_keys: {}
+      procedures:
+        - arguments:
+            name:
+              description: '- An optional name of the person to compliment.'
+              type:
+                type: nullable
+                underlying_type:
+                  name: String
+                  type: named
+          description: The complimentPerson() function pretends to improve a person's day by giving them a compliment.
+          name: complimentPerson
+          result_type:
+            name: HelloResponse
+            type: named
+      scalar_types:
+        Boolean:
+          aggregate_functions: {}
+          comparison_operators:
+            _eq:
+              type: equal
+          representation:
+            type: boolean
+        Float:
+          aggregate_functions: {}
+          comparison_operators:
+            _eq:
+              type: equal
+          representation:
+            type: float64
+        String:
+          aggregate_functions: {}
+          comparison_operators:
+            _eq:
+              type: equal
+          representation:
+            type: string
+    capabilities:
+      capabilities:
+        mutation: {}
+        query:
+          nested_fields: {}
+          variables: {}
+      version: 0.2.0

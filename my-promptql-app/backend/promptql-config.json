@@ -1,0 +1,7 @@
+{
+  "apiKey": "a97b6d5f-bc60-4bca-973b-182ceefbaac1",
+  "ddnUrl": "https://logical-whale-8032.ddn.hasura.app/v1/sql",
+  "ddnHeaders": {
+    "Authorization": "Bearer a97b6d5f-bc60-4bca-973b-182ceefbaac1"
+  }
+}

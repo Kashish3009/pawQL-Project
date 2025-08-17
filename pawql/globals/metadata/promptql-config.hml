@@ -1,0 +1,26 @@
+kind: PromptQlConfig
+version: v2
+definition:
+  llm:
+    provider: hasura
+  featureFlags: 
+    enable_visualizations: true
+    enable_automations: true
+    enable_visualizations_v2: true
+  
+    # custom LLM provider config as under - https://promptql.io/docs/project-configuration/promptql-config/#examples
+# kind: PromptQlConfig
+# version: v2
+# definition:
+#   llm:
+#     provider: anthropic
+#     model: claude-sonnet-4-20250514
+#     apiKey:
+#       valueFromEnv: ANTHROPIC_API_KEY
+  # aiPrimitiveLlm:
+  #   provider: anthropic
+  #   model: claude-sonnet-4-20250514
+  #   apiKey:
+  #     valueFromEnv: ANTHROPIC_API_KEY
+#   system_instructions: |
+#     You are a helpful AI Assistant.

@@ -1,0 +1,63 @@
+---
+kind: ObjectType
+version: v1
+definition:
+  name: delete_learn_pql_public_incident_reports_result
+  description: delete from LEARN_PQL.PUBLIC.INCIDENT_REPORTS result
+  fields:
+    - name: affected_rows
+      type: int_32!
+      description: Number of affected rows
+    - name: returning
+      type: "[learn_pql_public_incident_reports!]!"
+      description: Objects that were affected by delete
+  graphql:
+    typeName: delete_learn_pql_public_incident_reports_result
+    inputTypeName: delete_learn_pql_public_incident_reports_result_input
+  dataConnectorTypeMapping:
+    - dataConnectorName: mySnowflakeDB
+      dataConnectorObjectType: delete_LEARN_PQL.PUBLIC.INCIDENT_REPORTS_result
+
+---
+kind: TypePermissions
+version: v1
+definition:
+  typeName: delete_learn_pql_public_incident_reports_result
+  permissions:
+    - role: admin
+      output:
+        allowedFields:
+          - affected_rows
+          - returning
+
+---
+kind: Command
+version: v1
+definition:
+  name: delete_learn_pql_public_incident_reports
+  outputType: delete_learn_pql_public_incident_reports_result!
+  arguments:
+    - name: returning
+      type: "[string!]"
+      description: Fields to return
+    - name: where
+      type: learn_pql_public_incident_reports_bool_exp!
+      description: Filter for rows to delete
+  source:
+    dataConnectorName: mySnowflakeDB
+    dataConnectorCommand:
+      procedure: delete_LEARN_PQL.PUBLIC.INCIDENT_REPORTS
+  graphql:
+    rootFieldName: delete_learn_pql_public_incident_reports
+    rootFieldKind: Mutation
+  description: Delete from LEARN_PQL.PUBLIC.INCIDENT_REPORTS
+
+---
+kind: CommandPermissions
+version: v1
+definition:
+  commandName: delete_learn_pql_public_incident_reports
+  permissions:
+    - role: admin
+      allowExecution: true
+

@@ -1,0 +1,61 @@
+---
+kind: ObjectType
+version: v1
+definition:
+  name: hello_response
+  description: This interface represents the standard response returned by
+    greeting or other playful functions.
+  fields:
+    - name: message
+      type: String!
+    - name: success
+      type: Boolean!
+  graphql:
+    typeName: hello_response
+    inputTypeName: hello_response_input
+  dataConnectorTypeMapping:
+    - dataConnectorName: MyTSConnector
+      dataConnectorObjectType: HelloResponse
+
+---
+kind: TypePermissions
+version: v1
+definition:
+  typeName: hello_response
+  permissions:
+    - role: admin
+      output:
+        allowedFields:
+          - message
+          - success
+
+---
+kind: Command
+version: v1
+definition:
+  name: hello
+  outputType: hello_response!
+  arguments:
+    - name: name
+      type: String
+      description: "- An optional name to greet."
+  source:
+    dataConnectorName: MyTSConnector
+    dataConnectorCommand:
+      function: hello
+  graphql:
+    rootFieldName: hello
+    rootFieldKind: Query
+  description: The hello() function takes in an optional name as a string and
+    returns a HelloResponse object with a success boolean and greeting as the
+    message's value.
+
+---
+kind: CommandPermissions
+version: v1
+definition:
+  commandName: hello
+  permissions:
+    - role: admin
+      allowExecution: true
+

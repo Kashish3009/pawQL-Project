@@ -1,0 +1,20 @@
+kind: Connector
+version: v2
+definition:
+  name: mySnowflakeDB
+  subgraph: app
+  source: hasura/snowflake-jdbc:v1.2.13
+  context: .
+  envMapping:
+    HASURA_CONNECTOR_PORT:
+      fromEnv: APP_MYSNOWFLAKEDB_HASURA_CONNECTOR_PORT
+    HASURA_SERVICE_TOKEN_SECRET:
+      fromEnv: APP_MYSNOWFLAKEDB_HASURA_SERVICE_TOKEN_SECRET
+    JDBC_SCHEMAS:
+      fromEnv: APP_MYSNOWFLAKEDB_JDBC_SCHEMAS
+    JDBC_URL:
+      fromEnv: APP_MYSNOWFLAKEDB_JDBC_URL
+    OTEL_EXPORTER_OTLP_ENDPOINT:
+      fromEnv: APP_MYSNOWFLAKEDB_OTEL_EXPORTER_OTLP_ENDPOINT
+    OTEL_SERVICE_NAME:
+      fromEnv: APP_MYSNOWFLAKEDB_OTEL_SERVICE_NAME

@@ -1,0 +1,1 @@
+{"version":"v2","definition":{"systemInstructions":null,"llm":{"provider":"hasura","fallback":null,"specificLlm":null},"schemaSelector":null,"aiPrimitivesLlm":null,"overrideAiPrimitivesLlm":[],"threadTitleGeneration":null,"maxAssistantActions":null,"featureFlags":{"enable_automations":true,"enable_visualizations":true,"enable_visualizations_v2":true}}}
